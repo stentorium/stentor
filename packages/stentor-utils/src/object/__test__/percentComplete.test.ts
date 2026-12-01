@@ -44,6 +44,17 @@ describe("#percentComplete()", () => {
             expect(percentComplete(template, REQUIRED)).to.be.closeTo(1.0, 0.01);
         });
     });
+    describe("with false and 0 values", () => {
+        it("counts them as provided", () => {
+            template = {
+                liveStreamUrl: false,
+                name: 0,
+                invocationName: null,
+                summary: NaN
+            };
+            expect(percentComplete(template, REQUIRED)).to.be.closeTo(0.4, 0.01);
+        });
+    });
     describe("With remaining if asked.", () => {
         it("returns the remaining.", () => {
             template = {

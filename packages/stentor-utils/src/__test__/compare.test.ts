@@ -1,6 +1,6 @@
 /*! Copyright (c) 2019, XAPPmedia */
 import { expect } from "chai";
-import { compare } from "../compare";
+import { compare, isComparable } from "../compare";
 
 describe("#compare()", () => {
     describe("when passed undefined operation", () => {
@@ -126,5 +126,21 @@ describe("#compare()", () => {
             expect(compare(true, true, "!includes")).to.be.false;
             expect(compare(true, "ue", "!includes")).to.be.false;
         });
+    });
+});
+
+describe("#isComparable()", () => {
+    it("returns true for strings, booleans, numbers and undefined", () => {
+        expect(isComparable("a")).to.be.true;
+        expect(isComparable("")).to.be.true;
+        expect(isComparable(false)).to.be.true;
+        expect(isComparable(0)).to.be.true;
+        expect(isComparable(undefined)).to.be.true;
+    });
+    it("returns false for everything else", () => {
+        expect(isComparable(null)).to.be.false;
+        expect(isComparable({})).to.be.false;
+        expect(isComparable([])).to.be.false;
+        expect(isComparable(() => true)).to.be.false;
     });
 });

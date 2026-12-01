@@ -5,21 +5,19 @@ import { RuntimeContext } from "stentor-models";
  * This follows the current Stentor path convention (.../dev/apps/{appId}/run/{platform})
  *
  * @param {string} path
- * @returns {any}
+ * @returns The platform and appId from the path
  */
 function parsePath(path: string): { platform?: string; appId?: string } {
-    const params: any = {};
-
-    const pathParts: any = path.split("/");
-    params.platform = pathParts.pop();
+    const pathParts = path.split("/");
+    const platform = pathParts.pop();
     pathParts.pop(); // "/run/"
-    params.appId = pathParts.pop();
+    const appId = pathParts.pop();
 
-    return params;
+    return { platform, appId };
 }
 
-function parseQuery(query: string): any {
-    const params: any = {};
+function parseQuery(query: string): Record<string, string> {
+    const params: Record<string, string> = {};
 
     const parts = query.split("&");
 

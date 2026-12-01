@@ -73,7 +73,7 @@ export function compare(value1: Comparable, value2: Comparable, operator: MatchO
  * @param {*} potential
  * @returns {potential is Comparable}
  */
-export function isComparable(potential: any): potential is Comparable {
+export function isComparable(potential: unknown): potential is Comparable {
     if (typeof potential === "string") {
         return true;
     }

@@ -11,6 +11,20 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [1.74.19](https://github.com/stentorium/stentor/compare/stentor-storage-v1.74.18...stentor-storage-v1.74.19) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** update jsonpath-plus to 11.3.0 ([#3263](https://github.com/stentorium/stentor/issues/3263)) ([3085372](https://github.com/stentorium/stentor/commit/3085372025ebe7eb2c4d611196e44744765b5d2f))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * stentor-utils bumped from 1.77.0 to 1.77.1
+
 ## [1.74.18](https://github.com/stentorium/stentor/compare/stentor-storage-v1.74.17...stentor-storage-v1.74.18) (2026-11-15)
 
 

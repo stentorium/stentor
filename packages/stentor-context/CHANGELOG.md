@@ -11,6 +11,16 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [1.74.23](https://github.com/stentorium/stentor/compare/stentor-context-v1.74.22...stentor-context-v1.74.23) (2026-12-01)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * stentor-response bumped from 1.74.22 to 1.74.23
+    * stentor-storage bumped from 1.74.18 to 1.74.19
+
 ## [1.74.22](https://github.com/stentorium/stentor/compare/stentor-context-v1.74.21...stentor-context-v1.74.22) (2026-11-23)
 
 

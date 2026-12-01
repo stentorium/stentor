@@ -18,6 +18,14 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [1.77.1](https://github.com/stentorium/stentor/compare/stentor-utils-v1.77.0...stentor-utils-v1.77.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** update jsonpath-plus to 11.3.0 ([#3263](https://github.com/stentorium/stentor/issues/3263)) ([3085372](https://github.com/stentorium/stentor/commit/3085372025ebe7eb2c4d611196e44744765b5d2f))
+* **stentor-utils:** read file:/// urls as absolute paths and stop throwing after a read error ([#3405](https://github.com/stentorium/stentor/issues/3405)) ([e8858b2](https://github.com/stentorium/stentor/commit/e8858b2050870ff1b551cd84ce3cefc316501bbb)), closes [#3403](https://github.com/stentorium/stentor/issues/3403)
+
 ## [1.77.0](https://github.com/stentorium/stentor/compare/stentor-utils-v1.76.8...stentor-utils-v1.77.0) (2026-11-15)
 
 

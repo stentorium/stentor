@@ -11,6 +11,26 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [1.74.23](https://github.com/stentorium/stentor/compare/stentor-determiner-v1.74.22...stentor-determiner-v1.74.23) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** update jsonpath-plus to 11.3.0 ([#3263](https://github.com/stentorium/stentor/issues/3263)) ([3085372](https://github.com/stentorium/stentor/commit/3085372025ebe7eb2c4d611196e44744765b5d2f))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * stentor-conditional bumped from 1.74.18 to 1.74.19
+    * stentor-interaction-model bumped from 1.74.18 to 1.74.19
+    * stentor-logger bumped from 1.74.18 to 1.74.19
+    * stentor-request bumped from 1.74.18 to 1.74.19
+    * stentor-storage bumped from 1.74.18 to 1.74.19
+    * stentor-time bumped from 1.74.22 to 1.74.23
+    * stentor-utils bumped from 1.77.0 to 1.77.1
+
 ## [1.74.22](https://github.com/stentorium/stentor/compare/stentor-determiner-v1.74.21...stentor-determiner-v1.74.22) (2026-11-23)
 
 

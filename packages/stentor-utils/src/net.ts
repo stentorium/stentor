@@ -3,17 +3,24 @@ import * as http from "node:http";
 import * as https from "node:https";
 import { HTTP_OK, HTTP_OK_MAX } from "stentor-constants";
 import * as fs from "fs";
-import { parse, Url } from "url";
-
-const FILE_PROTO_LENGTH = "file:///".length;
+import { normalize } from "path";
+import { fileURLToPath, parse, Url } from "url";
 
 function fetchFile(url: string): Promise<string> {
-    const path = url.substr(FILE_PROTO_LENGTH); // chop off protocol part
-
     return new Promise((resolve, reject) => {
-        fs.readFile(path, (err, data) => {
+        let filePath: string;
+        try {
+            // RFC 8089: the path of file:///etc/hosts is /etc/hosts, percent-decoded
+            filePath = normalize(fileURLToPath(url));
+        } catch (err) {
+            reject(err);
+            return;
+        }
+
+        fs.readFile(filePath, (err, data) => {
             if (err) {
                 reject(err);
+                return;
             }
 
             resolve(data.toString("utf-8"));

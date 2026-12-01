@@ -14,6 +14,15 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [1.74.19](https://github.com/stentorium/stentor/compare/stentor-logger-v1.74.18...stentor-logger-v1.74.19) (2026-12-01)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * stentor-utils bumped from 1.77.0 to 1.77.1
+
 ## [1.74.18](https://github.com/stentorium/stentor/compare/stentor-logger-v1.74.17...stentor-logger-v1.74.18) (2026-11-15)
 
 

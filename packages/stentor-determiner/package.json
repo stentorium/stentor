@@ -9,7 +9,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "version": "1.74.22",
+  "version": "1.74.23",
   "description": "Determination for stentor",
   "types": "lib/index",
   "main": "lib/index",
@@ -34,15 +34,15 @@
   },
   "dependencies": {
     "jsonpath-plus": "11.3.0",
-    "stentor-conditional": "1.74.18",
+    "stentor-conditional": "1.74.19",
     "stentor-constants": "1.74.11",
     "stentor-guards": "1.74.11",
-    "stentor-interaction-model": "1.74.18",
-    "stentor-logger": "1.74.18",
-    "stentor-request": "1.74.18",
-    "stentor-storage": "1.74.18",
-    "stentor-time": "1.74.22",
-    "stentor-utils": "1.77.0"
+    "stentor-interaction-model": "1.74.19",
+    "stentor-logger": "1.74.19",
+    "stentor-request": "1.74.19",
+    "stentor-storage": "1.74.19",
+    "stentor-time": "1.74.23",
+    "stentor-utils": "1.77.1"
   },
   "peerDependencies": {
     "stentor-models": "1.x"

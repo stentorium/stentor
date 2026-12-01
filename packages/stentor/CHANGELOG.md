@@ -15,6 +15,31 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [2.0.20](https://github.com/stentorium/stentor/compare/stentor-v2.0.19...stentor-v2.0.20) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @types/body-parser to v2 ([#3393](https://github.com/stentorium/stentor/issues/3393)) ([84c37cb](https://github.com/stentorium/stentor/commit/84c37cb72ba1ba395d4580341597530dc0d3a097))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * stentor-context bumped from 1.74.22 to 1.74.23
+    * stentor-determiner bumped from 1.74.22 to 1.74.23
+    * stentor-handler bumped from 1.74.22 to 1.74.23
+    * stentor-handler-factory bumped from 1.74.22 to 1.74.23
+    * stentor-logger bumped from 1.74.18 to 1.74.19
+    * stentor-request bumped from 1.74.18 to 1.74.19
+    * stentor-response bumped from 1.74.22 to 1.74.23
+    * stentor-runtime bumped from 1.74.22 to 1.74.23
+    * stentor-service-event bumped from 1.74.18 to 1.74.19
+    * stentor-service-ovai bumped from 1.74.18 to 1.74.19
+    * stentor-service-studio bumped from 1.74.18 to 1.74.19
+    * stentor-utils bumped from 1.77.0 to 1.77.1
+
 ## [2.0.19](https://github.com/stentorium/stentor/compare/stentor-v2.0.18...stentor-v2.0.19) (2026-11-23)
 
 

@@ -11,6 +11,15 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [1.74.23](https://github.com/stentorium/stentor/compare/stentor-media-v1.74.22...stentor-media-v1.74.23) (2026-12-01)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * stentor-time bumped from 1.74.22 to 1.74.23
+
 ## [1.74.22](https://github.com/stentorium/stentor/compare/stentor-media-v1.74.21...stentor-media-v1.74.22) (2026-11-23)
 
 

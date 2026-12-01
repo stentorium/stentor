@@ -1,5 +1,5 @@
 /*! Copyright (c) 2021, XAPPmedia */
-import { Device, LaunchRequest } from "stentor-models"
+import { LaunchRequest } from "stentor-models"
 
 export const LAUNCH_REQUEST: LaunchRequest = {
     type: "LAUNCH_REQUEST",
@@ -11,15 +11,3 @@ export const LAUNCH_REQUEST: LaunchRequest = {
     channel: "widget"
 };
 
-export const ALEXA_DEVICE: Device = {
-    channel: "stentor-platform",
-    audioSupported: true,
-    canPlayVideo: false,
-    videoSupported: false,
-    canPlayAudio: true,
-    canSpeak: true,
-    canThrowCard: true,
-    hasScreen: true,
-    canTransferCall: false,
-    hasWebBrowser: true
-};

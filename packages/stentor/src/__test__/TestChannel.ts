@@ -11,25 +11,25 @@ import {
     Device
 } from "stentor-models";
 
-export class PassThroughRequestTranslator extends Translator<Request, Request> {
+class PassThroughRequestTranslator extends Translator<Request, Request> {
     public translate(request: Request): Request {
         return request;
     }
 }
 
-export class PassThroughResponseTranslator extends Translator<RequestResponse, Response> {
+class PassThroughResponseTranslator extends Translator<RequestResponse, Response> {
     public translate(requestResponse: RequestResponse): Response {
         return requestResponse.response;
     }
 }
 
-export class TestRequestTranslator extends Translator<object, Request> {
+class TestRequestTranslator extends Translator<object, Request> {
     public translate(): Request {
         return {} as any;
     }
 }
 
-export class TestResponseTranslator extends Translator<RequestResponse, object> {
+class TestResponseTranslator extends Translator<RequestResponse, object> {
     public translate(): object {
         return {};
     }

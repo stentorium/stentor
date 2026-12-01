@@ -41,8 +41,6 @@ const LAMBDA_TIMEOUT = 6000;
 /**
  * BST format
  *
- * TODO: What is the difference between this one and the other function with the same name?
- *
  * @param lambdaEvent
  * @param lambdaContext
  * @returns {any}

@@ -7,29 +7,18 @@
     }
   },
   "ignore": [
-    "analyze-deps.js",
-    "**/*.ftest.ts",
-    "**/*.itest.ts"
+    "analyze-deps.js"
   ],
   "ignoreDependencies": [
     "sinon",
     "sinon-chai",
     "@types/sinon",
     "@types/sinon-chai",
-    "chai",
-    "chai-as-promised",
-    "@types/chai",
-    "@types/chai-as-promised",
-    "fetch-mock",
     "@types/fetch-mock",
-    "@types/mocha",
     "@types/marked",
     "mocha-junit-reporter",
     "nyc",
-    "@microsoft/api-documenter",
-    "dotenv",
-    "abort-controller",
-    "aws-sdk"
+    "@microsoft/api-documenter"
   ],
   "ignoreWorkspaces": ["website"],
   "mocha": {

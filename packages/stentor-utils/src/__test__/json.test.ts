@@ -1,6 +1,6 @@
 /*! Copyright (c) 2019, XAPPmedia */
 import { expect } from "chai";
-import { pruneEmpty } from "../json";
+import { getJSONPath, pruneEmpty } from "../json";
 
 class ArrayExtension extends Array<string> {
     public name: string;
@@ -69,5 +69,33 @@ describe("#pruneEmpty()", () => {
             expect(clone).to.exist;
             expect(clone[0]).to.equal("bar");
         });
+    });
+});
+
+describe("#getJSONPath()", () => {
+    const json = {
+        session: { name: "Ada", tags: ["a", "b", "c"], nested: { deep: { value: 0 } } },
+        items: [{ id: 1, kind: "x" }, { id: 2, kind: "y" }, { id: 3, kind: "x" }],
+        "a,b": "comma"
+    };
+    it("returns an array with the value at a dotted path", () => {
+        expect(getJSONPath("$.session.name", json)).to.deep.equal(["Ada"]);
+    });
+    it("returns falsy leaf values", () => {
+        expect(getJSONPath("$.session.nested.deep.value", json)).to.deep.equal([0]);
+    });
+    it("returns an empty array when nothing matches", () => {
+        expect(getJSONPath("$.session.missing", json)).to.deep.equal([]);
+    });
+    it("supports wildcards and filters", () => {
+        expect(getJSONPath("$.items[*].id", json)).to.deep.equal([1, 2, 3]);
+        expect(getJSONPath("$.items[?(@.kind === 'x')].id", json)).to.deep.equal([1, 3]);
+    });
+    it("supports array slices", () => {
+        expect(getJSONPath("$.session.tags[0:2]", json)).to.deep.equal(["a", "b"]);
+        expect(getJSONPath("$.session.tags[-1:]", json)).to.deep.equal(["c"]);
+    });
+    it("returns undefined for undefined json", () => {
+        expect(getJSONPath("$.foo", undefined)).to.be.undefined;
     });
 });

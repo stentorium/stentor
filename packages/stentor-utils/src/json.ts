@@ -66,5 +66,5 @@ export function pruneEmpty<T>(obj: T): T {
  * @returns 
  */
 export function getJSONPath(path: string, json: null | boolean | number | string | object | any[]): any[] {
-    return JSONPath({ path, json });
+    return JSONPath({ path, json }) as any[];
 }

@@ -41,7 +41,7 @@ export function findJSONDependentMatch<T extends object>(
         // allows us to do $.request & $.context
         const object = { request, context };
         // query the path
-        const result = JSONPath({ json: object, path: name.trim() });
+        const result = JSONPath({ json: object, path: name.trim() }) as any[];
 
         if (result.length > 0) {
             // check if it is an array or not

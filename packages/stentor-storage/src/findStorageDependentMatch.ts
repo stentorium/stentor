@@ -35,7 +35,7 @@ export function findStorageDependentMatch<T extends object>(
         const test = path.storageMatch;
         const operation = test.operation;
         const name = test.name;
-        const storageValueResults = JSONPath({ json: storage, path: name.trim() });
+        const storageValueResults = JSONPath({ json: storage, path: name.trim() }) as any[];
         const storageValue = storageValueResults[0];
 
         if (typeof storageValue === "number" || typeof storageValue === "string" || typeof storageValue === "boolean") {

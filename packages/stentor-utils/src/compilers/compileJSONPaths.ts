@@ -15,7 +15,7 @@ function compileString(value: string, object: object, replaceWhenUndefined: bool
         // index 1 is the capture
         const captured = result[1].trim();
         // query the path
-        const pathResult = JSONPath({ path: captured.trim(), json: object });
+        const pathResult = JSONPath({ path: captured.trim(), json: object }) as any[];
         const replacement = pathResult[0];
         // now replace if we have a result
         if (replacement || replaceWhenUndefined) {

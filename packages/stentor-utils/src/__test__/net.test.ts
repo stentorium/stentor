@@ -2,8 +2,10 @@
 import { expect } from "chai";
 import * as fs from "fs";
 import * as http from "node:http";
+import * as os from "node:os";
 import { AddressInfo } from "node:net";
 import * as path from "path";
+import { pathToFileURL } from "url";
 
 import { fetchUrl, linkify, isUrl } from "../net";
 
@@ -69,15 +71,71 @@ describe(`#${fetchUrl.name}()`, () => {
         }
         expect(error.message).to.equal(`Failed to load file from url: ${base}/missing, status code: 404`);
     });
-    it("reads a file url, resolving the path after file:/// against the working directory", async () => {
-        const dir = fs.mkdtempSync("stentor-net-");
-        try {
+    describe("file urls", () => {
+        let dir: string;
+
+        beforeEach(() => {
+            dir = fs.mkdtempSync(path.join(os.tmpdir(), "stentor-net-"));
+        });
+
+        afterEach(() => {
+            fs.rmSync(dir, { recursive: true, force: true });
+        });
+
+        it("reads the absolute path of a file url", async () => {
             const file = path.join(dir, "test.txt");
             fs.writeFileSync(file, "from disk");
-            expect(await fetchUrl(`file:///${file}`)).to.equal("from disk");
-        } finally {
-            fs.rmSync(dir, { recursive: true, force: true });
-        }
+            expect(await fetchUrl(pathToFileURL(file).href)).to.equal("from disk");
+        });
+        it("does not resolve the path against the working directory", async () => {
+            const cwd = process.cwd();
+            const file = path.join(dir, "test.txt");
+            fs.mkdirSync(path.join(dir, "nested", path.dirname(file)), { recursive: true });
+            fs.writeFileSync(path.join(dir, "nested", file), "relative copy");
+            fs.writeFileSync(file, "absolute copy");
+            try {
+                process.chdir(path.join(dir, "nested"));
+                expect(await fetchUrl(pathToFileURL(file).href)).to.equal("absolute copy");
+            } finally {
+                process.chdir(cwd);
+            }
+        });
+        it("reads the file:/// + absolute path form", async () => {
+            const file = path.join(dir, "test.txt");
+            fs.writeFileSync(file, "four slashes");
+            expect(await fetchUrl(`file:///${file}`)).to.equal("four slashes");
+        });
+        it("decodes percent-encoded characters", async () => {
+            fs.mkdirSync(path.join(dir, "my dir"));
+            const file = path.join(dir, "my dir", "test.txt");
+            fs.writeFileSync(file, "with a space");
+            const url = pathToFileURL(file).href;
+            expect(url).to.contain("%20");
+            expect(await fetchUrl(url)).to.equal("with a space");
+        });
+        it("rejects on a missing file without an uncaught exception", async () => {
+            const uncaught: Error[] = [];
+            const listeners = process.listeners("uncaughtException");
+            process.removeAllListeners("uncaughtException");
+            const onUncaught = (e: Error): void => {
+                uncaught.push(e);
+            };
+            process.on("uncaughtException", onUncaught);
+            let error: NodeJS.ErrnoException;
+            try {
+                try {
+                    await fetchUrl(pathToFileURL(path.join(dir, "missing.txt")).href);
+                } catch (e) {
+                    error = e;
+                }
+                await new Promise((resolve) => setImmediate(resolve));
+            } finally {
+                process.removeListener("uncaughtException", onUncaught);
+                listeners.forEach((l) => process.on("uncaughtException", l));
+            }
+            expect(error.code).to.equal("ENOENT");
+            expect(uncaught).to.be.empty;
+        });
     });
     it("throws on an unsupported protocol", () => {
         expect(() => fetchUrl("ftp://example.com")).to.throw("Protocol not supported: ftp://example.com");

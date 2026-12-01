@@ -4,6 +4,7 @@ export * from "./channel.js";
 export * from "./cleanAnswer.js";
 export * from "./compare.js";
 export * from "./compilers/index.js";
+export * from "./crm.js";
 export * from "./date-time/index.js";
 export * from "./dateTime.js";
 export * from "./dynamo.js";

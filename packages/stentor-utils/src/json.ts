@@ -12,7 +12,7 @@ import { JSONPath } from "jsonpath-plus";
  */
 export function pruneEmpty<T>(obj: T): T {
     // Clone the object deeply without Lodash
-    const cloneDeep = (o: any): any => {
+    const cloneDeep = (o: unknown): unknown => {
         if (o === null || typeof o !== 'object') {
             return o;
         }
@@ -22,21 +22,22 @@ export function pruneEmpty<T>(obj: T): T {
         return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, cloneDeep(v)]));
     };
 
-    const prune = (current: any): any => {
+    const prune = (current: unknown): unknown => {
         // Ensure current is an object before using Object.keys
         if (current === null || typeof current !== 'object') {
             return current;
         }
 
-        Object.keys(current).forEach((key) => {
-            const value = current[key];
+        const record = current as Record<string, unknown>;
+        Object.keys(record).forEach((key) => {
+            const value = record[key];
             if (
                 value === undefined ||
                 value === null ||
                 Number.isNaN(value) ||
                 (typeof value === 'string' && value.trim() === '')
             ) {
-                delete current[key];
+                delete record[key];
             } else if (value && typeof value === 'object') {
                 prune(value);
             }
@@ -54,7 +55,7 @@ export function pruneEmpty<T>(obj: T): T {
         return current;
     };
 
-    return prune(cloneDeep(obj));
+    return prune(cloneDeep(obj)) as T;
 }
 
 

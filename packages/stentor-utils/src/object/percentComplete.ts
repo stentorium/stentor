@@ -10,7 +10,7 @@ export interface PercentCompleteAndRemaining<T> {
  * 
  * @param val
  */
-function isAllowed(val: any): boolean {
+function isAllowed(val: unknown): boolean {
     if (!val) {
         // We like 'false' and '0'
         return val === 0 || val === false;

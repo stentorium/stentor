@@ -25,13 +25,13 @@ function fetchNet(url: string): Promise<string> {
     return new Promise((resolve, reject) => {
         const lib = url.startsWith("https") ? https : http;
 
-        const request = lib.get(url, (response: any) => {
+        const request = lib.get(url, (response: http.IncomingMessage) => {
             if (response.statusCode < HTTP_OK || response.statusCode > HTTP_OK_MAX) {
                 reject(new Error("Failed to load file from url: " + url + ", status code: " + response.statusCode));
             }
 
-            const body: any[] = [];
-            response.on("data", (chunk: any) => body.push(chunk));
+            const body: Buffer[] = [];
+            response.on("data", (chunk: Buffer) => body.push(chunk));
             response.on("end", () => resolve(body.join("")));
         });
 

@@ -26,6 +26,11 @@ concurrency:
     group: release-please-${{ github.ref }}
     cancel-in-progress: false
 
+# True once xapp-release-bot is installed on this repo and its secrets are added. Until then
+# every job below falls back to GITHUB_TOKEN and behaves as it did before.
+env:
+    HAS_RELEASE_APP: ${{ secrets.RELEASE_APP_ID != '' }}
+
 jobs:
     release-please:
         if: github.event_name == 'push'
@@ -34,19 +39,29 @@ jobs:
             releases_created: ${{ steps.release.outputs.releases_created }}
             paths_released: ${{ steps.release.outputs.paths_released }}
         steps:
+            # A GitHub App token (xapp-release-bot), not GITHUB_TOKEN: events created with
+            # GITHUB_TOKEN start no workflows, so a release PR opened with it gets no CI and its
+            # required checks never report. Falls back to GITHUB_TOKEN while the repo secrets
+            # RELEASE_APP_ID / RELEASE_APP_PRIVATE_KEY are missing.
+            - uses: actions/create-github-app-token@v3
+              id: app-token
+              if: env.HAS_RELEASE_APP == 'true'
+              with:
+                  app-id: ${{ secrets.RELEASE_APP_ID }}
+                  private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
             - uses: googleapis/release-please-action@v4
               id: release
               with:
-                  token: ${{ secrets.GITHUB_TOKEN }}
+                  token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
                   config-file: release-please-config.json
                   manifest-file: .release-please-manifest.json
 
     # release-please's node-workspace plugin rewrites in-repo dependency ranges in
     # package.json (e.g. stentor-runtime's "stentor-models": 1.73.0 -> 1.74.0) but never
     # touches yarn.lock. Those ranges are lockfile descriptor keys, so the lockfile goes
-    # stale — and because the release PR is opened with GITHUB_TOKEN, GitHub runs no CI
-    # on it, so nothing catches the drift. Merging it puts a stale yarn.lock on master
-    # and every later PR fails `yarn install --immutable` with YN0028.
+    # stale — and while the release PR is opened with GITHUB_TOKEN (no App secrets yet),
+    # GitHub runs no CI on it, so nothing catches the drift. Merging it puts a stale
+    # yarn.lock on master and every later PR fails `yarn install --immutable` with YN0028.
     #
     # So regenerate the lockfile on the release branch itself, before anyone merges it.
     #
@@ -60,7 +75,18 @@ jobs:
         if: github.event_name == 'push'
         runs-on: ubuntu-latest
         steps:
+            # Push with the App token too: the lockfile commit becomes the release PR's head, and
+            # a push made with GITHUB_TOKEN starts no CI. Minted per job, because GitHub drops
+            # masked (token-bearing) outputs between jobs. Same GITHUB_TOKEN fallback as above.
+            - uses: actions/create-github-app-token@v3
+              id: app-token
+              if: env.HAS_RELEASE_APP == 'true'
+              with:
+                  app-id: ${{ secrets.RELEASE_APP_ID }}
+                  private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
             - uses: actions/checkout@v5
+              with:
+                  token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
             - name: Look for an open release branch
               id: branch
               run: |
@@ -121,9 +147,9 @@ jobs:
                   registry-url: https://registry.npmjs.org
             # NOT --immutable. release-please's node-workspace plugin bumps in-repo
             # dependent version ranges in package.json but does not regenerate
-            # yarn.lock, and release PRs are opened with GITHUB_TOKEN so no CI runs
-            # to catch the drift. An immutable install here fails (YN0028) on every
-            # release that touches an in-repo dependency. This runner is ephemeral
+            # yarn.lock, so an immutable install here can fail (YN0028) on a release
+            # that touches an in-repo dependency if the lockfile fix has not landed
+            # yet. This runner is ephemeral
             # (build + publish, then discarded), so a mutable install is safe.
             - run: yarn install --no-immutable
             - name: Build

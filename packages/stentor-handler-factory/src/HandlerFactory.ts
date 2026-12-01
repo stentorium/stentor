@@ -44,10 +44,8 @@ export class HandlerFactory {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         this.handlers = new Map<string, new (props: any) => AbstractHandler>();
         // These are always available
-        // TODO: These get obfuscated in the build process and don't work anymore! COOL!
-        //  this.handlers.set(ConversationHandler.name, ConversationHandler);
+        // Registered by string literal, not Class.name, because class names are minified in builds
         this.handlers.set("ConversationHandler", ConversationHandler);
-        // this.handlers.set(DelegatingHandler.name, DelegatingHandler);
         this.handlers.set("DelegatingHandler", DelegatingHandler);
         // This accounts to some v0 mappings
         this.handlers.set(CONVERSATION_HANDLER_TYPE, ConversationHandler);

@@ -10,12 +10,9 @@ import {
     KnowledgeBaseService,
     NLUQueryResponse,
     NLUService,
-    Pii,
-    PIIService,
     Request,
     RequestResponse,
     Response,
-    UserDataValue,
     UserStorageService,
 } from "stentor-models";
 
@@ -60,29 +57,7 @@ export class MockUserStorageService implements UserStorageService {
     }
 }
 
-export class MockPIIService implements PIIService {
-    public pii: Pii;
-    public async loadPii(): Promise<Pii> {
-        return {} as Pii;
-    }
-    public async savePii(): Promise<void> {
-        return;
-    }
-    public async updatePii(): Promise<void> {
-        return;
-    }
-    public async getPiiForField(): Promise<Pii[]> {
-        return [];
-    }
-    public async removePii(): Promise<void> {
-        return;
-    }
-    public async redeem(): Promise<UserDataValue> {
-        return {} as UserDataValue;
-    }
-}
-
-export class MockRequestTranslator extends Translator<object, Request> {
+class MockRequestTranslator extends Translator<object, Request> {
     public translate(): Request {
         return {
             intentId: "intentId",
@@ -94,7 +69,7 @@ export class MockRequestTranslator extends Translator<object, Request> {
     }
 }
 
-export class MockResponseTranslator extends Translator<RequestResponse, object> {
+class MockResponseTranslator extends Translator<RequestResponse, object> {
     public translate(response: RequestResponse): object {
         return {
             mock: true,
@@ -136,13 +111,13 @@ export interface PassThroughChannelOptions {
     test?(body: object): boolean;
 }
 
-export class PassThroughRequestTranslator extends Translator<Request, Request> {
+class PassThroughRequestTranslator extends Translator<Request, Request> {
     public translate(request: Request): Request {
         return request;
     }
 }
 
-export class PassThroughResponseTranslator extends Translator<RequestResponse, Response> {
+class PassThroughResponseTranslator extends Translator<RequestResponse, Response> {
     public translate(response: RequestResponse): Response {
         return response.response;
     }

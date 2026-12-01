@@ -9,5 +9,3 @@ export class TestStream extends AbstractEventStream {
         return Promise.resolve();
     }
 }
-
-export default TestStream;

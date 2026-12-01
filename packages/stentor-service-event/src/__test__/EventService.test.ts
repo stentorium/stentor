@@ -15,7 +15,7 @@ import { AbstractEventStream } from "../AbstractEventStream";
 import { MESSAGE_EVENT_TYPE } from "../Constants";
 import * as EventService from "../EventService";
 
-import TestStream from "./TestStream";
+import { TestStream } from "./TestStream";
 
 Chai.use(SinonChai);
 const expect = Chai.expect;

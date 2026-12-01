@@ -9,7 +9,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "version": "1.74.23",
+  "version": "1.74.24",
   "description": "Time for 📣 stentor",
   "types": "lib/index",
   "main": "lib/index",
@@ -35,8 +35,8 @@
     "@types/luxon": "3.7.6",
     "luxon": "3.7.2",
     "stentor-guards": "1.74.11",
-    "stentor-logger": "1.74.19",
-    "stentor-utils": "1.77.1"
+    "stentor-logger": "1.74.20",
+    "stentor-utils": "1.78.0"
   },
   "peerDependencies": {
     "stentor-models": "1.x"

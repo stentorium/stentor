@@ -18,6 +18,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [1.78.0](https://github.com/stentorium/stentor/compare/stentor-utils-v1.77.1...stentor-utils-v1.78.0) (2026-12-01)
+
+
+### Features
+
+* **stentor-utils:** shared CRM lead helpers ([#3407](https://github.com/stentorium/stentor/issues/3407)) ([30eda0e](https://github.com/stentorium/stentor/commit/30eda0ebaa828fe9415ab5c5618988136fb0597a)), closes [#3406](https://github.com/stentorium/stentor/issues/3406)
+
 ## [1.77.1](https://github.com/stentorium/stentor/compare/stentor-utils-v1.77.0...stentor-utils-v1.77.1) (2026-12-01)
 
 

@@ -164,7 +164,7 @@ export class Compiler implements CompilerProps {
 
             // 2nd special case, session value, which allows you to do ${session_value.key}
             let sessionValue: string;
-            const sessionPathResult = JSONPath({ path: captured, json: context?.storage?.sessionStore?.data });
+            const sessionPathResult = JSONPath({ path: captured, json: context?.storage?.sessionStore?.data }) as any[];
             if (existsAndNotEmpty(sessionPathResult) && `${sessionPathResult[0]}`) {
 
                 const sessionReplacement = sessionPathResult[0];
@@ -194,7 +194,7 @@ export class Compiler implements CompilerProps {
                     storage: context?.storage,
                     session: context?.session || undefined
                 }
-            });
+            }) as any[];
             let pathReplacement: string;
             if (existsAndNotEmpty(pathResult) && `${pathResult[0]}`) {
 

@@ -17,6 +17,14 @@ export type DayOfWeek =
   | "sunday";
 
 /**
+ * The arrival windows offered on one day of the week, overriding CrmServiceAvailabilitySettings.windows.
+ */
+export interface AvailabilityWindowsForDay {
+  day: DayOfWeek;
+  windows: AvailabilityWindowDefinition[];
+}
+
+/**
  * A blocked day, or an inclusive range of blocked days, for the scheduler.
  */
 export interface BlockedDay extends DateTime {
@@ -255,6 +263,13 @@ export interface CrmServiceAvailabilitySettings {
    * When absent, DEFAULT_AVAILABILITY_WINDOWS applies (two 4-hour windows).
    */
   windows?: AvailabilityWindowDefinition[];
+  /**
+   * Arrival windows that differ by day of the week, for example closing at 16:00 on Fridays.
+   *
+   * A listed day uses its own windows instead of `windows`; a day not listed uses `windows`.
+   * Each day appears at most once. Which days are open is still `availableDays`.
+   */
+  windowsByDay?: AvailabilityWindowsForDay[];
   /**
    * When true, the requested window on each open lead counts against its class's window and
    * daily capacity until the lead is lost, canceled, or the window passes.

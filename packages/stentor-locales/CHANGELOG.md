@@ -11,6 +11,19 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [1.74.21](https://github.com/stentorium/stentor/compare/stentor-locales-v1.74.20...stentor-locales-v1.74.21) (2026-12-02)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * stentor-utils bumped from 1.78.0 to 1.78.1
+  * devDependencies
+    * stentor-models bumped from 1.85.0 to 1.86.0
+  * peerDependencies
+    * stentor-models bumped from 1.x to 1.86.0
+
 ## [1.74.20](https://github.com/stentorium/stentor/compare/stentor-locales-v1.74.19...stentor-locales-v1.74.20) (2026-12-01)
 
 

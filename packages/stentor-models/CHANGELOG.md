@@ -19,6 +19,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [1.86.0](https://github.com/stentorium/stentor/compare/stentor-models-v1.85.0...stentor-models-v1.86.0) (2026-12-02)
+
+
+### Features
+
+* **stentor-models:** arrival windows that differ by day of the week ([#3413](https://github.com/stentorium/stentor/issues/3413)) ([8506aa7](https://github.com/stentorium/stentor/commit/8506aa7aa385943237c71144032fec0fdca459d5))
+
 ## [1.85.0](https://github.com/stentorium/stentor/compare/stentor-models-v1.84.0...stentor-models-v1.85.0) (2026-11-15)
 
 

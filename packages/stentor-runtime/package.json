@@ -9,7 +9,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "version": "1.74.24",
+  "version": "1.74.25",
   "description": "Runtime for stentor",
   "types": "lib/index",
   "main": "lib/index",
@@ -29,25 +29,25 @@
     "mocha": "11.8.0",
     "sinon": "22.1.0",
     "sinon-chai": "3.7.0",
-    "stentor-models": "1.85.0",
-    "stentor-request": "1.74.20",
+    "stentor-models": "1.86.0",
+    "stentor-request": "1.74.21",
     "ts-node": "10.9.2",
     "typescript": "6.0.3"
   },
   "dependencies": {
-    "stentor-constants": "1.74.11",
-    "stentor-context": "1.74.24",
-    "stentor-guards": "1.74.11",
-    "stentor-handler": "1.74.24",
-    "stentor-handler-factory": "1.74.24",
-    "stentor-handler-manager": "1.74.24",
-    "stentor-history": "1.74.11",
-    "stentor-interaction-model": "1.74.20",
-    "stentor-logger": "1.74.20",
-    "stentor-response": "1.74.24",
-    "stentor-service-event": "1.74.20",
-    "stentor-storage": "1.74.20",
-    "stentor-utils": "1.78.0"
+    "stentor-constants": "1.74.12",
+    "stentor-context": "1.74.25",
+    "stentor-guards": "1.74.12",
+    "stentor-handler": "1.74.25",
+    "stentor-handler-factory": "1.74.25",
+    "stentor-handler-manager": "1.74.25",
+    "stentor-history": "1.74.12",
+    "stentor-interaction-model": "1.74.21",
+    "stentor-logger": "1.74.21",
+    "stentor-response": "1.74.25",
+    "stentor-service-event": "1.74.21",
+    "stentor-storage": "1.74.21",
+    "stentor-utils": "1.78.1"
   },
   "peerDependencies": {
     "stentor-models": "1.x"

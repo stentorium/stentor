@@ -84,6 +84,14 @@ export interface FormInput {
    */
   title?: string;
   /**
+   * Optional line shown under the title that says why the field is asked or how to answer it.
+   *
+   * For example: "Describe it in your own words. You don't need to know what's wrong."
+   *
+   * Unlike a placeholder it stays visible while the visitor types.
+   */
+  description?: string;
+  /**
    * Type of the input
    */
   type: "TEXT" | "DROPDOWN" | "CHECK" | "CHIPS" | "DATE" | "DATERANGE" | "CARD" | "DATETIME";

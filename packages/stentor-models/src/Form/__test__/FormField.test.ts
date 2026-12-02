@@ -3,8 +3,10 @@ import { expect } from "chai";
 
 import {
     BusyDayDescription,
+    FormChipsInput,
     FormDateTimeInput,
     FormField,
+    FormTextInput,
     NextBusinessDayBlock,
     ScheduleException,
     SelectableItem,
@@ -271,5 +273,35 @@ describe("NextBusinessDayBlock", () => {
         const sameBlock: NextBusinessDayBlock = block;
 
         expect(sameBlock).to.deep.equal({ date: "2026-11-02", blockedUntil: "12:00" });
+    });
+});
+
+describe("FormInput description", () => {
+    it("is optional on every field", () => {
+        const plain: FormTextInput = { name: "message", type: "TEXT", multiline: true };
+
+        expect(plain.description).to.equal(undefined);
+    });
+
+    it("carries the line under the title on a text field and on chips", () => {
+        const message: FormTextInput = {
+            name: "message",
+            type: "TEXT",
+            multiline: true,
+            title: "What's going on?",
+            description: "Describe it in your own words."
+        };
+        const chips: FormChipsInput = {
+            name: "help_type",
+            type: "CHIPS",
+            items: [],
+            description: "Pick the closest one."
+        };
+        const fields: FormField[] = [message, chips];
+
+        expect(fields.map((field) => field.description)).to.deep.equal([
+            "Describe it in your own words.",
+            "Pick the closest one."
+        ]);
     });
 });

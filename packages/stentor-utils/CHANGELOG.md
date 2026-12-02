@@ -18,6 +18,20 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [1.78.2](https://github.com/stentorium/stentor/compare/stentor-utils-v1.78.1...stentor-utils-v1.78.2) (2026-12-02)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * stentor-constants bumped from 1.74.12 to 1.74.13
+    * stentor-guards bumped from 1.74.12 to 1.74.13
+  * devDependencies
+    * stentor-models bumped from 1.86.0 to 1.87.0
+  * peerDependencies
+    * stentor-models bumped from 1.x to 1.87.0
+
 ## [1.78.1](https://github.com/stentorium/stentor/compare/stentor-utils-v1.78.0...stentor-utils-v1.78.1) (2026-12-02)
 
 

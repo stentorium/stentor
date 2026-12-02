@@ -15,6 +15,30 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [2.0.23](https://github.com/stentorium/stentor/compare/stentor-v2.0.22...stentor-v2.0.23) (2026-12-02)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * stentor-constants bumped from 1.74.12 to 1.74.13
+    * stentor-context bumped from 1.74.25 to 1.74.26
+    * stentor-determiner bumped from 1.74.25 to 1.74.26
+    * stentor-guards bumped from 1.74.12 to 1.74.13
+    * stentor-handler bumped from 1.74.25 to 1.74.26
+    * stentor-handler-factory bumped from 1.74.25 to 1.74.26
+    * stentor-logger bumped from 1.74.21 to 1.74.22
+    * stentor-models bumped from 1.86.0 to 1.87.0
+    * stentor-request bumped from 1.74.21 to 1.74.22
+    * stentor-response bumped from 1.74.25 to 1.74.26
+    * stentor-runtime bumped from 1.74.25 to 1.74.26
+    * stentor-service-event bumped from 1.74.21 to 1.74.22
+    * stentor-service-fetch bumped from 1.74.12 to 1.74.13
+    * stentor-service-ovai bumped from 1.74.21 to 1.74.22
+    * stentor-service-studio bumped from 1.74.21 to 1.74.22
+    * stentor-utils bumped from 1.78.1 to 1.78.2
+
 ## [2.0.22](https://github.com/stentorium/stentor/compare/stentor-v2.0.21...stentor-v2.0.22) (2026-12-02)
 
 

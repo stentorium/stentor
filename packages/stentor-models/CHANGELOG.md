@@ -19,6 +19,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [1.87.0](https://github.com/stentorium/stentor/compare/stentor-models-v1.86.0...stentor-models-v1.87.0) (2026-12-02)
+
+
+### Features
+
+* **stentor-models:** a form can say how it shows progress, and a field can carry a description ([#3416](https://github.com/stentorium/stentor/issues/3416)) ([29a53c5](https://github.com/stentorium/stentor/commit/29a53c53a180d2a72d9002aff01d970a7c3f8668))
+
 ## [1.86.0](https://github.com/stentorium/stentor/compare/stentor-models-v1.85.0...stentor-models-v1.86.0) (2026-12-02)
 
 

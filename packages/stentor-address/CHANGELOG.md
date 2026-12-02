@@ -11,6 +11,19 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [1.74.22](https://github.com/stentorium/stentor/compare/stentor-address-v1.74.21...stentor-address-v1.74.22) (2026-12-02)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * stentor-models bumped from 1.86.0 to 1.87.0
+    * stentor-utils bumped from 1.78.1 to 1.78.2
+  * peerDependencies
+    * stentor-models bumped from 1.x to 1.87.0
+    * stentor-utils bumped from 1.x to 1.78.2
+
 ## [1.74.21](https://github.com/stentorium/stentor/compare/stentor-address-v1.74.20...stentor-address-v1.74.21) (2026-12-02)
 
 

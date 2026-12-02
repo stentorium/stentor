@@ -11,6 +11,17 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [2.0.11](https://github.com/stentorium/stentor/compare/stentor-user-storage-dynamo-v2.0.10...stentor-user-storage-dynamo-v2.0.11) (2026-12-02)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * stentor-models bumped from 1.86.0 to 1.87.0
+  * peerDependencies
+    * stentor-models bumped from 1.x to 1.87.0
+
 ## [2.0.10](https://github.com/stentorium/stentor/compare/stentor-user-storage-dynamo-v2.0.9...stentor-user-storage-dynamo-v2.0.10) (2026-12-02)
 
 

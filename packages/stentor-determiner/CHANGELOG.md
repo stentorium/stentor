@@ -11,6 +11,27 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [1.74.26](https://github.com/stentorium/stentor/compare/stentor-determiner-v1.74.25...stentor-determiner-v1.74.26) (2026-12-02)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * stentor-conditional bumped from 1.74.21 to 1.74.22
+    * stentor-constants bumped from 1.74.12 to 1.74.13
+    * stentor-guards bumped from 1.74.12 to 1.74.13
+    * stentor-interaction-model bumped from 1.74.21 to 1.74.22
+    * stentor-logger bumped from 1.74.21 to 1.74.22
+    * stentor-request bumped from 1.74.21 to 1.74.22
+    * stentor-storage bumped from 1.74.21 to 1.74.22
+    * stentor-time bumped from 1.74.25 to 1.74.26
+    * stentor-utils bumped from 1.78.1 to 1.78.2
+  * devDependencies
+    * stentor-models bumped from 1.86.0 to 1.87.0
+  * peerDependencies
+    * stentor-models bumped from 1.x to 1.87.0
+
 ## [1.74.25](https://github.com/stentorium/stentor/compare/stentor-determiner-v1.74.24...stentor-determiner-v1.74.25) (2026-12-02)
 
 

@@ -7,6 +7,7 @@ import {
     AvailabilityClass,
     AvailabilityWindow,
     AvailabilityWindowDefinition,
+    AvailabilityWindowsForDay,
     CrmServiceAvailabilitySettings,
     DEFAULT_AVAILABILITY_WINDOWS,
     ExternalLead,
@@ -72,7 +73,27 @@ describe("CrmServiceAvailabilitySettings", () => {
         const settings: CrmServiceAvailabilitySettings = {};
 
         expect(settings.windows).to.be.undefined;
+        expect(settings.windowsByDay).to.be.undefined;
         expect(settings.holdRequestedWindows).to.be.undefined;
+    });
+
+    it("overrides the windows for a day of the week", () => {
+        const friday: AvailabilityWindowsForDay = {
+            day: "friday",
+            windows: [
+                { start: "08:00", end: "12:00" },
+                { start: "13:00", end: "16:00" }
+            ]
+        };
+        const settings: CrmServiceAvailabilitySettings = {
+            windows: [
+                { start: "08:00", end: "12:00" },
+                { start: "13:00", end: "17:00" }
+            ],
+            windowsByDay: [friday]
+        };
+
+        expect(settings.windowsByDay).to.deep.equal([friday]);
     });
 });
 

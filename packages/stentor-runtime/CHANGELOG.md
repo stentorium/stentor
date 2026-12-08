@@ -14,6 +14,15 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [1.74.27](https://github.com/stentorium/stentor/compare/stentor-runtime-v1.74.26...stentor-runtime-v1.74.27) (2026-12-08)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * stentor-service-event bumped from 1.74.22 to 1.74.23
+
 ## [1.74.26](https://github.com/stentorium/stentor/compare/stentor-runtime-v1.74.25...stentor-runtime-v1.74.26) (2026-12-02)
 
 

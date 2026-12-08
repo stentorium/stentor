@@ -7,6 +7,8 @@ import { Event } from "stentor-models";
 import {
     KinesisStream,
     KinesisStreamProps,
+    PartialPutRecordsError,
+    PUT_RECORDS_MAX_ATTEMPTS,
     randomPartitionKeyGenerator,
     staticPartitionGenerator
 } from "../KinesisStream";
@@ -193,6 +195,138 @@ describe("KinesisStream", () => {
                 caughtError = e;
             }
             expect(caughtError).to.exist;
+        });
+    });
+
+    describe("PutRecords partial failures", () => {
+        const events: Event<any>[] = ["one", "two", "three"].map(name => ({
+            type: "REQUEST",
+            name,
+            payload: {}
+        }));
+        const record = (event: Event<any>): object => ({
+            Data: JSON.stringify(event),
+            PartitionKey: "TestPartition"
+        });
+        const accepted = { SequenceNumber: "1", ShardId: "shardId-000000000000" };
+        const refused = {
+            ErrorCode: "ProvisionedThroughputExceededException",
+            ErrorMessage: "Rate exceeded for shard shardId-000000000000"
+        };
+
+        function streamWithEvents(): KinesisStream {
+            const stream = new KinesisStream({
+                streamName: "StreamName",
+                partitionKey: "TestPartition",
+                kinesis: testKinesis
+            });
+            events.forEach(event => stream.addEvent(event));
+            return stream;
+        }
+
+        it("Tests that a fully accepted batch is sent once.", async () => {
+            sendStub.resolves({ FailedRecordCount: 0, Records: [accepted, accepted, accepted] });
+
+            await streamWithEvents().flush();
+
+            expect(sendStub).to.have.been.calledOnce;
+        });
+
+        it("Tests that only the refused record is sent again.", async () => {
+            sendStub.onCall(0).resolves({ FailedRecordCount: 1, Records: [accepted, refused, accepted] });
+            sendStub.onCall(1).resolves({ FailedRecordCount: 0, Records: [accepted] });
+
+            await streamWithEvents().flush();
+
+            expect(sendStub).to.have.been.calledTwice;
+            expect(sendStub.getCall(0).args[0].input.Records).to.deep.equal(events.map(record));
+            expect(sendStub.getCall(1).args[0].input).to.deep.equal({
+                StreamName: "StreamName",
+                Records: [record(events[1])]
+            });
+        });
+
+        it("Tests that each retry sends only what the attempt before it had refused.", async () => {
+            sendStub.onCall(0).resolves({ FailedRecordCount: 2, Records: [refused, accepted, refused] });
+            sendStub.onCall(1).resolves({ FailedRecordCount: 1, Records: [accepted, refused] });
+            sendStub.onCall(2).resolves({ FailedRecordCount: 0, Records: [accepted] });
+
+            await streamWithEvents().flush();
+
+            expect(sendStub).to.have.been.calledThrice;
+            expect(sendStub.getCall(1).args[0].input.Records).to.deep.equal([record(events[0]), record(events[2])]);
+            expect(sendStub.getCall(2).args[0].input.Records).to.deep.equal([record(events[2])]);
+        });
+
+        it("Tests that it stops after the bounded attempts and rejects with the count.", async () => {
+            sendStub.onCall(0).resolves({ FailedRecordCount: 1, Records: [accepted, refused, accepted] });
+            sendStub.resolves({ FailedRecordCount: 1, Records: [refused] });
+
+            let caughtError: PartialPutRecordsError;
+            try {
+                await streamWithEvents().flush();
+            } catch (e) {
+                caughtError = e;
+            }
+
+            expect(sendStub).to.have.callCount(PUT_RECORDS_MAX_ATTEMPTS);
+            expect(PUT_RECORDS_MAX_ATTEMPTS).to.equal(3);
+            expect(caughtError).to.be.instanceOf(PartialPutRecordsError);
+            expect(caughtError.notDelivered).to.equal(1);
+            expect(caughtError.total).to.equal(3);
+            expect(caughtError.reasons).to.deep.equal(["ProvisionedThroughputExceededException"]);
+            expect(caughtError.message).to.equal(
+                "Kinesis refused 1 of 3 record(s): ProvisionedThroughputExceededException"
+            );
+        });
+
+        it("Tests that a retry that throws rejects with the count of records not delivered.", async () => {
+            sendStub.onCall(0).resolves({ FailedRecordCount: 2, Records: [refused, refused, accepted] });
+            sendStub.onCall(1).rejects(new Error("socket hang up"));
+
+            let caughtError: PartialPutRecordsError;
+            try {
+                await streamWithEvents().flush();
+            } catch (e) {
+                caughtError = e;
+            }
+
+            expect(sendStub).to.have.been.calledTwice;
+            expect(caughtError).to.be.instanceOf(PartialPutRecordsError);
+            expect(caughtError.notDelivered).to.equal(2);
+            expect(caughtError.total).to.equal(3);
+            expect(caughtError.reasons).to.deep.equal(["socket hang up"]);
+        });
+
+        it("Tests that it rejects without a retry when the answer does not say which records were refused.", async () => {
+            sendStub.resolves({ FailedRecordCount: 2 });
+
+            let caughtError: PartialPutRecordsError;
+            try {
+                await streamWithEvents().flush();
+            } catch (e) {
+                caughtError = e;
+            }
+
+            expect(sendStub).to.have.been.calledOnce;
+            expect(caughtError).to.be.instanceOf(PartialPutRecordsError);
+            expect(caughtError.notDelivered).to.equal(2);
+            expect(caughtError.total).to.equal(3);
+        });
+
+        it("Tests that an error thrown by the first PutRecords is passed on as it is.", async () => {
+            const failure = new Error("Stream not found");
+            sendStub.rejects(failure);
+
+            let caughtError: Error;
+            try {
+                await streamWithEvents().flush();
+            } catch (e) {
+                caughtError = e;
+            }
+
+            expect(sendStub).to.have.been.calledOnce;
+            expect(caughtError).to.equal(failure);
         });
     });
 });

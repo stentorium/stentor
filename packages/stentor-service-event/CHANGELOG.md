@@ -11,6 +11,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [1.74.23](https://github.com/stentorium/stentor/compare/stentor-service-event-v1.74.22...stentor-service-event-v1.74.23) (2026-12-08)
+
+
+### Bug Fixes
+
+* resend the records Kinesis refuses in KinesisStream and fail the flush when they stay refused ([#3426](https://github.com/stentorium/stentor/issues/3426)) ([e7dafa9](https://github.com/stentorium/stentor/commit/e7dafa92192d8c7eb8ff2012d6fab8bff29cf29d)), closes [#3425](https://github.com/stentorium/stentor/issues/3425)
+
 ## [1.74.22](https://github.com/stentorium/stentor/compare/stentor-service-event-v1.74.21...stentor-service-event-v1.74.22) (2026-12-02)
 
 

@@ -15,6 +15,18 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [2.0.24](https://github.com/stentorium/stentor/compare/stentor-v2.0.23...stentor-v2.0.24) (2026-12-08)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * stentor-runtime bumped from 1.74.26 to 1.74.27
+    * stentor-service-event bumped from 1.74.22 to 1.74.23
+    * stentor-service-ovai bumped from 1.74.22 to 1.74.23
+    * stentor-service-studio bumped from 1.74.22 to 1.74.23
+
 ## [2.0.23](https://github.com/stentorium/stentor/compare/stentor-v2.0.22...stentor-v2.0.23) (2026-12-02)
 
 

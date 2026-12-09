@@ -11835,7 +11835,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"globster@npm:^1.0.0":
+"globster@npm:^1.0.1":
   version: 1.0.1
   resolution: "globster@npm:1.0.1"
   dependencies:
@@ -13489,13 +13489,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"knip@npm:6.51.0":
-  version: 6.51.0
-  resolution: "knip@npm:6.51.0"
+"knip@npm:6.52.0":
+  version: 6.52.0
+  resolution: "knip@npm:6.52.0"
   dependencies:
     formatly: "npm:^0.12.3"
     get-tsconfig: "npm:4.14.3"
-    globster: "npm:^1.0.0"
+    globster: "npm:^1.0.1"
     jiti: "npm:^2.7.0"
     oxc-parser: "npm:^0.161.0"
     oxc-resolver: "npm:11.24.2"
@@ -13507,7 +13507,7 @@ __metadata:
   bin:
     knip: bin/knip.js
     knip-bun: bin/knip-bun.js
-  checksum: 10c0/46cba341e263fc6d0bb000b6063a42fb20d7dbc635af41cfc6f92c64022314869f518847f8e87a4cbf50eedcd8678a868a606cdac0eb6b727ad52128ced8707c
+  checksum: 10c0/b9f27c20c94bdaf4b9a82d30b6f7d3749944f72817ff4eed566f8bc872fec68748d925c0b1a92aef7a496d4e2dbeb09939c31a3acc3fdd3108548f860c58e4b0
   languageName: node
   linkType: hard
 
@@ -18841,7 +18841,7 @@ __metadata:
     "@xapp/config": "npm:0.3.0"
     eslint: "npm:8.57.1"
     eslint-plugin-notice: "npm:1.0.0"
-    knip: "npm:6.51.0"
+    knip: "npm:6.52.0"
     lerna: "npm:10.1.3"
     license-checker: "npm:25.0.1"
     mocha: "npm:11.8.0"

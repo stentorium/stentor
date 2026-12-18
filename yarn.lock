@@ -13089,13 +13089,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"isolated-vm@npm:7.0.2":
-  version: 7.0.2
-  resolution: "isolated-vm@npm:7.0.2"
+"isolated-vm@npm:7.0.3":
+  version: 7.0.3
+  resolution: "isolated-vm@npm:7.0.3"
   dependencies:
     node-gyp: "npm:latest"
     node-gyp-build: "npm:^4.8.4"
-  checksum: 10c0/da186db39f6cc60b6cc562084d9261553a38fd86ec700def4760bbf060b827b785c140df6b617ec641bdea11386e256e7086704d2883e64b3cb8befb1121ae6d
+  checksum: 10c0/806b74f1bd8d55f5d5f79172279ff5c03c280d699bb357177a8190d0fd3a991818f9c19a0ba8ea9de4584f1ceb925233af8d5b80d18e31836b437661ed79d0dd
   languageName: node
   linkType: hard
 
@@ -19775,7 +19775,7 @@ __metadata:
     "@types/chai": "npm:5.2.3"
     "@xapp/config": "npm:0.3.0"
     chai: "npm:4.5.0"
-    isolated-vm: "npm:7.0.2"
+    isolated-vm: "npm:7.0.3"
     mocha: "npm:11.8.0"
     stentor-logger: "npm:1.74.22"
     stentor-models: "npm:1.87.0"

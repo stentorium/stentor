@@ -58,7 +58,7 @@
     "jsonpath-plus": "11.3.0",
     "marked": "12.0.2",
     "marked-xhtml": "1.0.15",
-    "sanitize-html": "2.18.2",
+    "sanitize-html": "2.19.0",
     "stentor-constants": "1.74.13",
     "stentor-guards": "1.74.13",
     "xmldoc": "2.0.3"

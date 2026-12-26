@@ -14,6 +14,23 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [1.74.27](https://github.com/stentorium/stentor/compare/stentor-handler-v1.74.26...stentor-handler-v1.74.27) (2026-12-26)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * stentor-context bumped from 1.74.26 to 1.74.27
+    * stentor-determiner bumped from 1.74.26 to 1.74.27
+    * stentor-interaction-model bumped from 1.74.22 to 1.74.23
+    * stentor-logger bumped from 1.74.22 to 1.74.23
+    * stentor-response bumped from 1.74.26 to 1.74.27
+    * stentor-storage bumped from 1.74.22 to 1.74.23
+    * stentor-utils bumped from 1.78.2 to 1.78.3
+  * devDependencies
+    * stentor-request bumped from 1.74.22 to 1.74.23
+
 ## [1.74.26](https://github.com/stentorium/stentor/compare/stentor-handler-v1.74.25...stentor-handler-v1.74.26) (2026-12-02)
 
 

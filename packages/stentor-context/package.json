@@ -9,7 +9,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "version": "1.74.26",
+  "version": "1.74.27",
   "description": "Context for stentor",
   "types": "lib/index",
   "main": "lib/index",
@@ -35,8 +35,8 @@
   "dependencies": {
     "@xapp/patterns": "2.0.3",
     "stentor-constants": "1.74.13",
-    "stentor-response": "1.74.26",
-    "stentor-storage": "1.74.22"
+    "stentor-response": "1.74.27",
+    "stentor-storage": "1.74.23"
   },
   "peerDependencies": {
     "stentor-models": "1.x"

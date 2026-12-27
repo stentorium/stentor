@@ -47,7 +47,7 @@
     "test": "mocha --recursive -r ts-node/register \"./src/**/*.test.ts\""
   },
   "dependencies": {
-    "@types/aws-lambda": "8.10.164",
+    "@types/aws-lambda": "8.10.166",
     "@types/body-parser": "2.2.0",
     "@types/express": "5.0.6",
     "@xapp/patterns": "2.0.3",

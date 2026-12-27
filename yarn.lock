@@ -4461,20 +4461,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@microsoft/api-documenter@npm:7.30.20":
-  version: 7.30.20
-  resolution: "@microsoft/api-documenter@npm:7.30.20"
+"@microsoft/api-documenter@npm:7.30.24":
+  version: 7.30.24
+  resolution: "@microsoft/api-documenter@npm:7.30.24"
   dependencies:
-    "@microsoft/api-extractor-model": "npm:7.33.16"
+    "@microsoft/api-extractor-model": "npm:7.33.20"
     "@microsoft/tsdoc": "npm:~0.17.0"
-    "@rushstack/node-core-library": "npm:5.25.2"
-    "@rushstack/terminal": "npm:0.24.8"
-    "@rushstack/ts-command-line": "npm:5.3.18"
+    "@rushstack/node-core-library": "npm:5.26.0"
+    "@rushstack/terminal": "npm:0.24.12"
+    "@rushstack/ts-command-line": "npm:5.3.22"
     js-yaml: "npm:~4.3.2"
     resolve: "npm:~1.22.1"
   bin:
     api-documenter: bin/api-documenter
-  checksum: 10c0/84ecc775cbacc371bc283b3812c402022d553f21de93f077e281a1831664f484ab90f0668b2b451b24ef8382f261ca6b2f02b548903fac08e663f36662bbbfff
+  checksum: 10c0/ac87ba7558ffad50b7615b72f33c870e74e7c97db8904ef9746d4f12bb6eec057a8cf08f2ed62ae9ad8a934dbe6d999e88468f84a015d35fdbc8ba75063a3e7c
   languageName: node
   linkType: hard
 
@@ -4486,6 +4486,17 @@ __metadata:
     "@microsoft/tsdoc-config": "npm:~0.18.2"
     "@rushstack/node-core-library": "npm:5.25.2"
   checksum: 10c0/a754fa4247878d57baa5a6289f786fcfed7c00efec3a6f5380504396e0e82cef529b7e4a293bd81e8d398ef60a17020cb44446d45a0da1b3aefd8ef9d5600a20
+  languageName: node
+  linkType: hard
+
+"@microsoft/api-extractor-model@npm:7.33.20":
+  version: 7.33.20
+  resolution: "@microsoft/api-extractor-model@npm:7.33.20"
+  dependencies:
+    "@microsoft/tsdoc": "npm:~0.17.0"
+    "@microsoft/tsdoc-config": "npm:~0.18.2"
+    "@rushstack/node-core-library": "npm:5.26.0"
+  checksum: 10c0/77f029a18bce58d8dc506480b5d91bd54572ecb9838dea8d5ed6253d2bf7c491ad67234a7cfdc7bfa1a54d4d04b99bdc8c6b6165d1e0b332f442d54f212789e9
   languageName: node
   linkType: hard
 
@@ -5756,6 +5767,26 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@rushstack/node-core-library@npm:5.26.0":
+  version: 5.26.0
+  resolution: "@rushstack/node-core-library@npm:5.26.0"
+  dependencies:
+    ajv: "npm:~8.20.0"
+    ajv-draft-04: "npm:~1.0.0"
+    ajv-formats: "npm:~3.0.1"
+    import-lazy: "npm:~4.0.0"
+    jju: "npm:~1.4.0"
+    resolve: "npm:~1.22.1"
+    semver: "npm:~7.7.4"
+  peerDependencies:
+    "@types/node": "*"
+  peerDependenciesMeta:
+    "@types/node":
+      optional: true
+  checksum: 10c0/4306f331b30a1a666da2733969c48e0fff19e2302e03d2d98c344963297447cbed55af17d9f4223994d0cf7e77053ffa1bd00eba20eff7285c7070dfccc6b01c
+  languageName: node
+  linkType: hard
+
 "@rushstack/problem-matcher@npm:0.2.1":
   version: 0.2.1
   resolution: "@rushstack/problem-matcher@npm:0.2.1"
@@ -5775,6 +5806,22 @@ __metadata:
     jju: "npm:~1.4.0"
     resolve: "npm:~1.22.1"
   checksum: 10c0/0a279f10760e6b2f1252d69dc54b3912ee6e15c510f68185297c447994bfa7bb0ad5c59893b50ad3378efb0a00cd0470f537e559df2d34c60880f68ce3741d0b
+  languageName: node
+  linkType: hard
+
+"@rushstack/terminal@npm:0.24.12":
+  version: 0.24.12
+  resolution: "@rushstack/terminal@npm:0.24.12"
+  dependencies:
+    "@rushstack/node-core-library": "npm:5.26.0"
+    "@rushstack/problem-matcher": "npm:0.2.1"
+    supports-color: "npm:~8.1.1"
+  peerDependencies:
+    "@types/node": "*"
+  peerDependenciesMeta:
+    "@types/node":
+      optional: true
+  checksum: 10c0/fd59df1c762355476abb2b057dca8a2d63896347d70a11411c2b291461199f22cf0e7fdbb4f151cb2f7d04459c6f3ca9edae9a101ceb73883e12348c42adc7f7
   languageName: node
   linkType: hard
 
@@ -5803,6 +5850,18 @@ __metadata:
     argparse: "npm:~1.0.9"
     string-argv: "npm:~0.3.1"
   checksum: 10c0/a68891159e27e4ff08d6b894f975d92ce4e86a09ccb466901ac2ecfce8e04ba499866c70d5721c4c3a960a2aeb40150f06c28931b8ae4475c11de4d6bd99c31d
+  languageName: node
+  linkType: hard
+
+"@rushstack/ts-command-line@npm:5.3.22":
+  version: 5.3.22
+  resolution: "@rushstack/ts-command-line@npm:5.3.22"
+  dependencies:
+    "@rushstack/terminal": "npm:0.24.12"
+    "@types/argparse": "npm:1.0.38"
+    argparse: "npm:~1.0.9"
+    string-argv: "npm:~0.3.1"
+  checksum: 10c0/e8a2433859872296d66b4806774d8eb6c84e394fe4e6a8f867dab6cf8feba31d7cbb030acc486f828bb811f928ab5eabcbdccbe2f0a238f7d0d795132ef90992
   languageName: node
   linkType: hard
 
@@ -18803,7 +18862,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "root-workspace-0b6124@workspace:."
   dependencies:
-    "@microsoft/api-documenter": "npm:7.30.20"
+    "@microsoft/api-documenter": "npm:7.30.24"
     "@typescript-eslint/eslint-plugin": "npm:6.21.0"
     "@typescript-eslint/parser": "npm:6.21.0"
     "@xapp/config": "npm:0.3.0"

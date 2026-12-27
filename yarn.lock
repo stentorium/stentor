@@ -240,25 +240,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/client-dynamodb@npm:3.1196.0":
-  version: 3.1196.0
-  resolution: "@aws-sdk/client-dynamodb@npm:3.1196.0"
-  dependencies:
-    "@aws-sdk/core": "npm:^3.982.2"
-    "@aws-sdk/credential-provider-node": "npm:^3.973.2"
-    "@aws-sdk/dynamodb-codec": "npm:^3.973.67"
-    "@aws-sdk/middleware-endpoint-discovery": "npm:^3.972.43"
-    "@aws-sdk/types": "npm:^3.975.2"
-    "@smithy/core": "npm:^3.43.2"
-    "@smithy/fetch-http-handler": "npm:^5.8.1"
-    "@smithy/node-http-handler": "npm:^4.14.2"
-    "@smithy/types": "npm:^4.21.0"
-    tslib: "npm:^2.6.2"
-  checksum: 10c0/de2cae202f4c3f04494556336058f7bd9363cfdf645242b485351ee0f3744d4f583f67109538f1ca7e38cd76978b2389dc45595d96a7c7f4facd57f88a4a1b98
-  languageName: node
-  linkType: hard
-
-"@aws-sdk/client-dynamodb@npm:^3.1196.0":
+"@aws-sdk/client-dynamodb@npm:3.1197.0, @aws-sdk/client-dynamodb@npm:^3.1197.0":
   version: 3.1197.0
   resolution: "@aws-sdk/client-dynamodb@npm:3.1197.0"
   dependencies:
@@ -276,9 +258,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/client-firehose@npm:3.1196.0":
-  version: 3.1196.0
-  resolution: "@aws-sdk/client-firehose@npm:3.1196.0"
+"@aws-sdk/client-firehose@npm:3.1197.0":
+  version: 3.1197.0
+  resolution: "@aws-sdk/client-firehose@npm:3.1197.0"
   dependencies:
     "@aws-sdk/core": "npm:^3.982.2"
     "@aws-sdk/credential-provider-node": "npm:^3.973.2"
@@ -288,13 +270,13 @@ __metadata:
     "@smithy/node-http-handler": "npm:^4.14.2"
     "@smithy/types": "npm:^4.21.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/4f6c9cb7e65a0784861f78c7f886817c71ccb123ee03ef7cccd89834d5efa07432e12ac5c5f5cf6f143933177e6ed59f9b6bef71545bea4e2bfb72c3f2893ad4
+  checksum: 10c0/4f83b765c3f96afa247be010710c20f372b83137f2dc0055a76ee47a88bae17477a06b312560f4693f41a5456d4da9f7c94bee0b1fbc0a6e6e0e0eb80103e0e3
   languageName: node
   linkType: hard
 
-"@aws-sdk/client-kinesis@npm:3.1196.0":
-  version: 3.1196.0
-  resolution: "@aws-sdk/client-kinesis@npm:3.1196.0"
+"@aws-sdk/client-kinesis@npm:3.1197.0":
+  version: 3.1197.0
+  resolution: "@aws-sdk/client-kinesis@npm:3.1197.0"
   dependencies:
     "@aws-sdk/core": "npm:^3.982.2"
     "@aws-sdk/credential-provider-node": "npm:^3.973.2"
@@ -304,13 +286,13 @@ __metadata:
     "@smithy/node-http-handler": "npm:^4.14.2"
     "@smithy/types": "npm:^4.21.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/60df51602b1cb45696f8aaf20e1316ff852c03f1b0422e2370f23608753620c8d46df67271e37ed07b15f6bc7211b0cdbf04ba741c12637f84551f985f1de2ef
+  checksum: 10c0/abf385923b29e1fdb49f5b9dd5989c7d255d390b86aec6a75229767a77021ec70180c93a4d1e40e2190b0cd07f80e8a548fcc101240f37d46062555eed69bab8
   languageName: node
   linkType: hard
 
-"@aws-sdk/client-secrets-manager@npm:3.1196.0":
-  version: 3.1196.0
-  resolution: "@aws-sdk/client-secrets-manager@npm:3.1196.0"
+"@aws-sdk/client-secrets-manager@npm:3.1197.0":
+  version: 3.1197.0
+  resolution: "@aws-sdk/client-secrets-manager@npm:3.1197.0"
   dependencies:
     "@aws-sdk/core": "npm:^3.982.2"
     "@aws-sdk/credential-provider-node": "npm:^3.973.2"
@@ -320,13 +302,13 @@ __metadata:
     "@smithy/node-http-handler": "npm:^4.14.2"
     "@smithy/types": "npm:^4.21.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/c5fdd2d2b4827b27fbbb335563d6f7c8578b173af57d8dd5138512527dcb2f89c0718cee440f4af6b078a69dbc05e399f994f0539389cc02ea7dcabbddc693f8
+  checksum: 10c0/3bfa230c94a36cf13e1b702034df860bd963acd9b2e23be8eb2de1cb1b2648d059681abbd3034528d19a68e00f8e19ebb4f31d8614615e2a976add4ef6c0b453
   languageName: node
   linkType: hard
 
-"@aws-sdk/client-sns@npm:3.1196.0":
-  version: 3.1196.0
-  resolution: "@aws-sdk/client-sns@npm:3.1196.0"
+"@aws-sdk/client-sns@npm:3.1197.0":
+  version: 3.1197.0
+  resolution: "@aws-sdk/client-sns@npm:3.1197.0"
   dependencies:
     "@aws-sdk/core": "npm:^3.982.2"
     "@aws-sdk/credential-provider-node": "npm:^3.973.2"
@@ -336,7 +318,7 @@ __metadata:
     "@smithy/node-http-handler": "npm:^4.14.2"
     "@smithy/types": "npm:^4.21.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/c76f353c1717a094780a7baff33de1c03357c4946aba432adef38a6ebb4ce4e28316359423bd064a4f02eba33d6d71927e969cc12407512f2e7f58eace0eaf9d
+  checksum: 10c0/8f7ecf7efaf44548be5dcdb75eabab1ffa779a6467258fbef5043b8cba5ecc8107c3e3a56c8b92d93ec164e1cd5598cabad9c4c42d1a8439b4376fa6570813fd
   languageName: node
   linkType: hard
 
@@ -503,17 +485,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/lib-dynamodb@npm:3.1196.0":
-  version: 3.1196.0
-  resolution: "@aws-sdk/lib-dynamodb@npm:3.1196.0"
+"@aws-sdk/lib-dynamodb@npm:3.1197.0":
+  version: 3.1197.0
+  resolution: "@aws-sdk/lib-dynamodb@npm:3.1197.0"
   dependencies:
-    "@aws-sdk/client-dynamodb": "npm:^3.1196.0"
+    "@aws-sdk/client-dynamodb": "npm:^3.1197.0"
     "@aws-sdk/core": "npm:^3.982.2"
     "@aws-sdk/util-dynamodb": "npm:^3.996.11"
     "@smithy/core": "npm:^3.43.2"
     "@smithy/types": "npm:^4.21.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/f00de396a41a40238e64d1151d883577636203094f7244f9f8dd2880824a766916fed84387f0a17923693037ac337855dae0aafadc16c6611f206402f0742e33
+  checksum: 10c0/6da136197a8706ba92e2851d6a1ae496558923992b1e93c1c6f7c0be5ebbb1021f7df04d7758cd726c7d5b01fc86b5c7671191784423b6d25a0aae8b9f0697ef
   languageName: node
   linkType: hard
 
@@ -20203,9 +20185,9 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "stentor-service-event@workspace:packages/stentor-service-event"
   dependencies:
-    "@aws-sdk/client-firehose": "npm:3.1196.0"
-    "@aws-sdk/client-kinesis": "npm:3.1196.0"
-    "@aws-sdk/client-sns": "npm:3.1196.0"
+    "@aws-sdk/client-firehose": "npm:3.1197.0"
+    "@aws-sdk/client-kinesis": "npm:3.1197.0"
+    "@aws-sdk/client-sns": "npm:3.1197.0"
     "@types/chai": "npm:5.2.3"
     "@types/mocha": "npm:10.0.10"
     "@types/sinon": "npm:22.0.2"
@@ -20339,8 +20321,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "stentor-user-storage-dynamo@workspace:packages/stentor-user-storage-dynamo"
   dependencies:
-    "@aws-sdk/client-dynamodb": "npm:3.1196.0"
-    "@aws-sdk/lib-dynamodb": "npm:3.1196.0"
+    "@aws-sdk/client-dynamodb": "npm:3.1197.0"
+    "@aws-sdk/lib-dynamodb": "npm:3.1197.0"
     "@types/chai": "npm:5.2.3"
     "@xapp/config": "npm:0.3.0"
     "@xapp/dynamo-service": "npm:2.0.5"
@@ -20397,7 +20379,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "stentor@workspace:packages/stentor"
   dependencies:
-    "@aws-sdk/client-secrets-manager": "npm:3.1196.0"
+    "@aws-sdk/client-secrets-manager": "npm:3.1197.0"
     "@microsoft/api-extractor": "npm:7.60.1"
     "@types/aws-lambda": "npm:8.10.164"
     "@types/body-parser": "npm:2.2.0"

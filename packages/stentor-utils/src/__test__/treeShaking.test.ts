@@ -1,5 +1,6 @@
 /*! Copyright (c) 2026, XAPPmedia */
 import { expect } from "chai";
+import { execFileSync } from "child_process";
 import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
@@ -53,7 +54,7 @@ async function bundle(treeshake: unknown): Promise<string> {
     // One trivial, dependency-free export - the cheapest thing a consumer can ask for.
     fs.writeFileSync(
         input,
-        `import { existsAndNotEmpty } from ${JSON.stringify(esmEntry)};\nconsole.log(existsAndNotEmpty("x"));\n`
+        `import { existsAndNotEmpty } from ${JSON.stringify(esmEntry)};\nconsole.log(JSON.stringify([existsAndNotEmpty(["x"]), existsAndNotEmpty([])]));\n`
     );
 
     try {
@@ -83,6 +84,19 @@ async function bundle(treeshake: unknown): Promise<string> {
         it("keeps the bundle to the imported helper", () => {
             expect(code).to.contain("existsAndNotEmpty");
             expect(Buffer.byteLength(code)).to.be.lessThan(MAX_BUNDLE_BYTES);
+        });
+
+        it("leaves no import of any kind", () => {
+            // HEAVY_DEPS is a hand-kept list; this also catches a dep nobody added to it.
+            expect(code).to.not.match(/^\s*import\b/m);
+            expect(code).to.not.contain("require(");
+        });
+
+        it("produces a bundle that still runs", () => {
+            // Dropping too much is as wrong as dropping too little. With no imports left the
+            // bundle is self-contained, so it can be executed as is.
+            const stdout = execFileSync(process.execPath, ["--input-type=module"], { input: code, encoding: "utf8" });
+            expect(stdout.trim()).to.equal("[true,false]");
         });
     });
 

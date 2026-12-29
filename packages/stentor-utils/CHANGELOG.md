@@ -18,6 +18,14 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+## [1.78.3](https://github.com/stentorium/stentor/compare/stentor-utils-v1.78.2...stentor-utils-v1.78.3) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** update dependency html-entities to v2.6.1 ([#3452](https://github.com/stentorium/stentor/issues/3452)) ([416b398](https://github.com/stentorium/stentor/commit/416b3983a56828544ee0fad0c171842d47d2e363))
+* **deps:** update dependency sanitize-html to v2.19.0 ([#3445](https://github.com/stentorium/stentor/issues/3445)) ([745e9d9](https://github.com/stentorium/stentor/commit/745e9d9ad4fc7ae805d350650ff5143cbc29d5f6))
+
 ## [1.78.2](https://github.com/stentorium/stentor/compare/stentor-utils-v1.78.1...stentor-utils-v1.78.2) (2026-12-02)
 
 

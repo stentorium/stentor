@@ -18823,7 +18823,7 @@ __metadata:
     nyc: "npm:18.0.0"
     syncpack: "npm:13.0.4"
     typedoc: "npm:0.28.20"
-    typedoc-plugin-markdown: "npm:4.14.1"
+    typedoc-plugin-markdown: "npm:4.14.2"
   languageName: unknown
   linkType: soft
 
@@ -21186,12 +21186,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typedoc-plugin-markdown@npm:4.14.1":
-  version: 4.14.1
-  resolution: "typedoc-plugin-markdown@npm:4.14.1"
+"typedoc-plugin-markdown@npm:4.14.2":
+  version: 4.14.2
+  resolution: "typedoc-plugin-markdown@npm:4.14.2"
   peerDependencies:
     typedoc: 0.28.x
-  checksum: 10c0/6dd537d5a384661bd09d7b540ad4c8df097bafa0b0b72773f113592b49c0b40d96a6970fa82da784c5f7f41ae941e131d01d304c084b60d6752cb6fa7357a489
+  checksum: 10c0/cdb46acb115011afaaea8dda3366c8a43a1a60555e9f0a0737e5fc82a6ff7b2b1c7b251fcf16e0733a3eff0ad1581454d2b062aeee2c9e32130b2535d7a94185
   languageName: node
   linkType: hard
 

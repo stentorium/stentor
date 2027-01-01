@@ -13429,9 +13429,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jsonpath-plus@npm:11.3.0":
-  version: 11.3.0
-  resolution: "jsonpath-plus@npm:11.3.0"
+"jsonpath-plus@npm:11.3.1":
+  version: 11.3.1
+  resolution: "jsonpath-plus@npm:11.3.1"
   dependencies:
     "@jsep-plugin/assignment": "npm:^1.4.0"
     "@jsep-plugin/regex": "npm:^1.1.0"
@@ -13439,7 +13439,7 @@ __metadata:
   bin:
     jsonpath: ./bin/jsonpath-cli.js
     jsonpath-plus: ./bin/jsonpath-cli.js
-  checksum: 10c0/603d6dea93bf0e991b6eead06cc37d48c4bcb06ce6887c1469cb6bf3f8fbaac57ea039daa0a2f27bd55112401484d959717ade380f91425bf587574b5ecdb681
+  checksum: 10c0/c4ca1de6d0a8a07286479eca3bb29bb83b0c325ea0a83fa3eb97074c739adb56c0b4d2ead462f8a62ac107f882289f2a57eed32e19052f1df8aea118f3272cd3
   languageName: node
   linkType: hard
 
@@ -19826,7 +19826,7 @@ __metadata:
     "@types/sinon-chai": "npm:3.2.12"
     "@xapp/config": "npm:0.3.0"
     chai: "npm:4.5.0"
-    jsonpath-plus: "npm:11.3.0"
+    jsonpath-plus: "npm:11.3.1"
     mocha: "npm:11.8.2"
     sinon: "npm:22.1.0"
     sinon-chai: "npm:3.7.0"
@@ -20287,7 +20287,7 @@ __metadata:
     "@types/chai": "npm:5.2.3"
     "@xapp/config": "npm:0.3.0"
     chai: "npm:4.5.0"
-    jsonpath-plus: "npm:11.3.0"
+    jsonpath-plus: "npm:11.3.1"
     stentor-models: "npm:1.87.0"
     stentor-utils: "npm:1.78.3"
     typescript: "npm:6.0.3"
@@ -20359,7 +20359,7 @@ __metadata:
     chai: "npm:4.5.0"
     fuse.js: "npm:7.4.2"
     html-entities: "npm:2.6.1"
-    jsonpath-plus: "npm:11.3.0"
+    jsonpath-plus: "npm:11.3.1"
     marked: "npm:12.0.2"
     marked-xhtml: "npm:1.0.15"
     mocha: "npm:11.8.2"

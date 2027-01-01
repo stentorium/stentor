@@ -33,7 +33,7 @@
     "typescript": "6.0.3"
   },
   "dependencies": {
-    "jsonpath-plus": "11.3.0",
+    "jsonpath-plus": "11.3.1",
     "stentor-conditional": "1.74.23",
     "stentor-constants": "1.74.13",
     "stentor-guards": "1.74.13",

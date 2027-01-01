@@ -5,13 +5,11 @@ import {
     addMonths,
     addWeeks,
     addYears,
-    eachWeekendOfInterval,
     endOfMonth,
     endOfWeek,
     endOfYear,
     format,
     formatISO,
-    Interval,
     parse,
     startOfMonth,
     startOfWeek,
@@ -264,6 +262,13 @@ export function parseDate(parsable: string, returnOnly?: "date" | "time"): DateT
     return getDateTimeFrom(dateTime, returnOnly);
 }
 
+function parseRelativeDay(relative: string, now: Date): DateTime | undefined {
+    const input = relative.replace(/_/g, " ").replace(/[${}]/g, "");
+    const day = parseNaturalDate(input, now);
+    // Keep the local calendar date even when midnight falls on a different day in UTC.
+    return day ? { date: format(day, "yyyy-MM-dd") } : undefined;
+}
+
 /**
  * Parses the relative date string and returns a date time.
  *
@@ -312,35 +317,16 @@ export function parseRelativeDate(
         }
 
         if (relative.includes("WEEKEND")) {
-            // Weekend is different.
-            // THIS & NEXT can mean the same thing Monday - Friday
-            // If currently in a weekend, THIS is the current one.
-            let interval: Interval;
-            if (deltaStart === 0) {
-                // This is where we have to account for if
-                // we are in the weekend.
-                // In case we are on Sunday, we go back one
-                // and still go forward a week
-                interval = {
-                    start: addDays(now, -1),
-                    end: addDays(now, 7)
-                };
-            } else if (deltaStart === -1) {
-                interval = {
-                    start: addWeeks(now, deltaStart),
-                    end: now
-                };
-            } else if (deltaEnd === 1) {
-                interval = {
-                    start: now,
-                    end: addWeeks(now, deltaEnd)
-                };
-            }
-
-            const weekends = eachWeekendOfInterval(interval);
+            // Sunday belongs to the weekend that started yesterday.
+            const day = now.getDay();
+            const thisSaturday = addDays(now, day === 0 ? -1 : 6 - day);
+            // On weekdays THIS and NEXT both refer to the upcoming weekend.
+            const isWeekend = day === 0 || day === 6;
+            const offset = deltaStart === 1 && !isWeekend ? 0 : deltaStart;
+            const saturday = addWeeks(thisSaturday, offset);
             dateTime = {
-                start: getDateTimeFrom(weekends[0], "date"),
-                end: getDateTimeFrom(weekends[1], "date")
+                start: { date: format(saturday, "yyyy-MM-dd") },
+                end: { date: format(addDays(saturday, 1), "yyyy-MM-dd") }
             };
         } else if (relative.includes("WEEK")) {
             const updatedDateStart = addWeeks(now, deltaStart);
@@ -380,13 +366,7 @@ export function parseRelativeDate(
 
         if (match) {
             while (match !== null) {
-                const date = parseDate(
-                    match[0]
-                        .replace(/_/g, " ")
-                        .replace(/[\${}]/g, "")
-                        .toLowerCase(),
-                    "date"
-                );
+                const date = parseRelativeDay(match[0], now);
                 withReplacements = withReplacements.replace(match[0], date.date);
                 match = es6Regex.exec(relative);
             }
@@ -397,13 +377,7 @@ export function parseRelativeDate(
                 dateTime = getDateTimeFrom(withReplacements);
             }
         } else {
-            dateTime = parseDate(
-                relative
-                    .replace(/_/g, " ")
-                    .replace(/[\${}]/g, "")
-                    .toLowerCase(),
-                "date"
-            );
+            dateTime = parseRelativeDay(relative, now);
         }
     }
 

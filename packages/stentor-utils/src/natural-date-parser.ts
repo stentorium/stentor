@@ -134,15 +134,15 @@ function parseNumberWord(word: string): number | null {
  * - "X days/weeks/months from now": future relative date
  *
  * @param input - The natural language date string
+ * @param now - Reference date for relative expressions
  * @returns Date object or null if unable to parse
  */
-export function parseNaturalDate(input: string): Date | null {
+export function parseNaturalDate(input: string, now: Date = new Date()): Date | null {
     if (!input || typeof input !== 'string') {
         return null;
     }
 
     const normalized = input.toLowerCase().trim();
-    const now = new Date();
 
     // Simple cases
     if (normalized === 'today') {

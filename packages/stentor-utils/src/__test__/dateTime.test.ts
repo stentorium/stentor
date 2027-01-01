@@ -306,6 +306,22 @@ describe(`#${parseRelativeDate.name}`, () => {
         afterEach(() => {
             clock.restore();
         });
+        it("uses the supplied date instead of the system clock for single days", () => {
+            const sunday = new Date(2024, 2, 31, 12);
+            expect(parseRelativeDate("TODAY", sunday)).to.deep.equal({ date: "2024-03-31" });
+            expect(parseRelativeDate("YESTERDAY", sunday)).to.deep.equal({ date: "2024-03-30" });
+            expect(parseRelativeDate("LAST_FRIDAY", sunday)).to.deep.equal({ date: "2024-03-29" });
+        });
+        it("uses the supplied date for each expression in a time range", () => {
+            const sunday = new Date(2024, 2, 31, 12);
+            expect(parseRelativeDate("${LAST_FRIDAY}T12:00:00 --> ${TODAY}T14:00:00", sunday)).to.deep.equal({
+                start: { date: "2024-03-29", time: "12:00:00" },
+                end: { date: "2024-03-31", time: "14:00:00" }
+            });
+        });
+        it("accepts spaces in a standalone expression", () => {
+            expect(parseRelativeDate("${last friday}")).to.deep.equal({ date: "2019-09-06" });
+        });
         it("converts to a date", () => {
             const lastSaturday = parseRelativeDate("LAST_SATURDAY");
             expect(lastSaturday).to.exist;
@@ -595,7 +611,27 @@ describe(`#${parseRelativeDate.name}`, () => {
             });
         });
     });
+    it("treats this and next weekend as the upcoming weekend on Monday", () => {
+        const monday = new Date(2024, 3, 1, 12);
+        const upcoming = { start: { date: "2024-04-06" }, end: { date: "2024-04-07" } };
+        expect(parseRelativeDate("THIS_WEEKEND", monday)).to.deep.equal(upcoming);
+        expect(parseRelativeDate("NEXT_WEEKEND", monday)).to.deep.equal(upcoming);
+    });
     describe("for a date on the weekend", () => {
+        for (const day of [30, 31]) {
+            it(`returns distinct Saturday-Sunday pairs on March ${day}, 2024`, () => {
+                const now = new Date(2024, 2, day, 12);
+                expect(parseRelativeDate("LAST_WEEKEND", now)).to.deep.equal({
+                    start: { date: "2024-03-23" }, end: { date: "2024-03-24" }
+                });
+                expect(parseRelativeDate("THIS_WEEKEND", now)).to.deep.equal({
+                    start: { date: "2024-03-30" }, end: { date: "2024-03-31" }
+                });
+                expect(parseRelativeDate("NEXT_WEEKEND", now)).to.deep.equal({
+                    start: { date: "2024-04-06" }, end: { date: "2024-04-07" }
+                });
+            });
+        }
         describe("on Sunday", () => {
             let clock: sinon.SinonFakeTimers;
             beforeEach(() => {

@@ -90,11 +90,13 @@ describe(`#${fetchUrl.name}()`, () => {
         it("does not resolve the path against the working directory", async () => {
             const cwd = process.cwd();
             const file = path.join(dir, "test.txt");
-            fs.mkdirSync(path.join(dir, "nested", path.dirname(file)), { recursive: true });
-            fs.writeFileSync(path.join(dir, "nested", file), "relative copy");
+            const nested = path.join(dir, "nested");
+            const relativeCopy = path.join(nested, path.relative(path.parse(file).root, file));
+            fs.mkdirSync(path.dirname(relativeCopy), { recursive: true });
+            fs.writeFileSync(relativeCopy, "relative copy");
             fs.writeFileSync(file, "absolute copy");
             try {
-                process.chdir(path.join(dir, "nested"));
+                process.chdir(nested);
                 expect(await fetchUrl(pathToFileURL(file).href)).to.equal("absolute copy");
             } finally {
                 process.chdir(cwd);

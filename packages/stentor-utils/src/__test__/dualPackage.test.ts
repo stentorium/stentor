@@ -4,6 +4,7 @@ import { execFileSync } from "child_process";
 import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
+import { pathToFileURL } from "url";
 
 /*
  * Guards the dual ESM+CJS packaging.
@@ -74,9 +75,11 @@ function runNode(source: string, extension: "cjs" | "mjs"): string {
     });
 
     describe("ESM", () => {
+        const esmUrl = pathToFileURL(esmEntry).href;
+
         it("can be imported from a plain ESM context", () => {
             const out = runNode(
-                `import(${JSON.stringify(esmEntry)})
+                `import(${JSON.stringify(esmUrl)})
                     .then((m) => console.log("ok:" + Object.keys(m).length))
                     .catch((e) => { console.log("fail:" + e.code); process.exitCode = 1; });`,
                 "mjs"
@@ -90,7 +93,7 @@ function runNode(source: string, extension: "cjs" | "mjs"): string {
                 "cjs"
             );
             const esmKeys = runNode(
-                `import(${JSON.stringify(esmEntry)}).then((m) =>
+                `import(${JSON.stringify(esmUrl)}).then((m) =>
                     console.log(Object.keys(m).filter((k) => k !== "default").sort().join(",")));`,
                 "mjs"
             );

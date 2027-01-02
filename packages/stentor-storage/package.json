@@ -27,7 +27,7 @@
     "typescript": "6.0.3"
   },
   "dependencies": {
-    "jsonpath-plus": "11.3.0",
+    "jsonpath-plus": "11.3.1",
     "stentor-utils": "1.78.3"
   },
   "peerDependencies": {
